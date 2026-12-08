@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Public Sans Variable", system-ui, sans-serif;
+
+  --color-papel: #eef1f4;
+  --color-superficie: #ffffff;
+  --color-tinta: #17212b;
+  --color-apagado: #5a6674;
+  --color-linha: #d6dce3;
+  --color-marca: #12505a;
+  --color-marca-escura: #0b3a42;
+  --color-lateral: #17212b;
+
+  --color-critica: #c3352c;
+  --color-alta: #c9741a;
+  --color-media: #2f68ad;
+  --color-baixa: #6f7c8a;
+
+  --color-ok: #2c8a57;
+  --color-alerta: #c99312;
+  --color-estouro: #c3352c;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-papel font-sans text-tinta antialiased;
+    font-feature-settings: "tnum" 1;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-marca;
+  }
+
+  input,
+  select,
+  textarea {
+    @apply rounded-md border border-linha bg-superficie px-3 py-2 text-sm text-tinta placeholder:text-apagado/70;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    @apply border-marca outline-none ring-2 ring-marca/20;
+  }
+}
+
+@layer components {
+  .botao {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-marca px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-marca-escura disabled:cursor-wait disabled:opacity-60;
+  }
+
+  .botao-secundario {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-linha bg-superficie px-4 py-2 text-sm font-semibold text-tinta transition-colors hover:border-tinta/40;
+  }
+
+  .rotulo {
+    @apply mb-1.5 block text-sm font-semibold;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
