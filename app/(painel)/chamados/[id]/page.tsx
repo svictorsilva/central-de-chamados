@@ -170,7 +170,7 @@ function PainelDoTecnico({
         </form>
       )}
 
-      <form action={atualizarChamado} className="mt-4 space-y-4">
+      <form key={chamado.atualizadoEm.getTime()} action={atualizarChamado} className="mt-4 space-y-4">
         <input type="hidden" name="chamadoId" value={chamado.id} />
         <div>
           <label htmlFor="status" className="rotulo">
