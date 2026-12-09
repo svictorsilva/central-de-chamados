@@ -1,71 +1,53 @@
 # Central de Chamados
 
-Help desk para equipes de TI. Quem tem um problema abre o chamado, a equipe vê a fila em ordem de
-urgência, assume, conversa com o solicitante e acompanha o prazo (SLA) de cada atendimento.
+Sistema de help desk para equipe de TI. O usuário abre um chamado, a TI vê tudo numa fila ordenada por urgência e acompanha o prazo de atendimento de cada um.
+
+**Demo:** https://chamados-central.vercel.app
 
 ![Fila de chamados](docs/fila.png)
 
-## Funcionalidades
+## O que dá pra fazer
 
-- Login com dois perfis: **técnico** (vê e atende toda a fila) e **solicitante** (abre e acompanha os seus)
-- Fila ordenada por prioridade e prazo, com visões (ativos, atrasados, sem atendimento…), busca e filtros
-- SLA por prioridade (Crítica 4 h, Alta 8 h, Média 24 h, Baixa 72 h) com barra de prazo consumido
-- Histórico completo: comentários, notas internas (só a TI vê) e registro automático de cada mudança
-- Assumir, encaminhar, mudar status e prioridade; o solicitante confirma a solução ou reabre o chamado
-- Layout responsivo (tabela no computador, cartões no celular)
+- Entrar como técnico ou como solicitante (cada um vê coisas diferentes)
+- Abrir chamado escolhendo categoria e prioridade
+- Fila com filtros, busca e uma aba só para os atrasados
+- Prazo (SLA) calculado pela prioridade: crítica 4h, alta 8h, média 24h e baixa 72h
+- Assumir, encaminhar para outro técnico, mudar status e prioridade
+- Comentários e notas internas, que o solicitante não vê
+- Histórico de tudo que aconteceu no chamado
+
+Para testar a demo: `marina@central.dev` (técnica) ou `ana@central.dev` (solicitante), senha `demo1234`.
 
 ## Tecnologias
 
-Next.js 16 (App Router, Server Actions, Cache Components) · TypeScript · MySQL (mysql2) · Tailwind CSS 4 ·
-Zod · JWT em cookie httpOnly (jose) · bcrypt
+Next.js 16, TypeScript, MySQL, Tailwind CSS, Zod, JWT (jose) e bcrypt. Hospedado na Vercel, com o banco no TiDB Cloud.
 
-## Rodando no computador
+## Como rodar
 
-Pré-requisitos: Node.js 20+ e um MySQL 8 (instalado ou pelo Docker).
+Precisa de Node 20+ e MySQL 8. Tem um `docker-compose.yml` se quiser subir o banco pelo Docker.
 
 ```bash
 npm install
-docker compose up -d          # opcional: sobe o MySQL em um container
-cp .env.example .env.local    # no Windows: copy .env.example .env.local
-```
-
-Edite o `.env.local` (com o Docker do projeto: `mysql://dev:dev123@localhost:3306/central_chamados`) e rode:
-
-```bash
-npm run db:seed   # cria as tabelas e os dados de demonstração
+docker compose up -d
+copy .env.example .env.local
+npm run db:seed
 npm run dev
 ```
 
-Abra http://localhost:3000 e entre com `marina@central.dev` (técnica) ou `ana@central.dev` (solicitante).
-Senha: `demo1234`.
+No `.env.local`, usando o Docker do projeto:
 
-## Variáveis de ambiente
+```
+DATABASE_URL=mysql://dev:dev123@localhost:3306/central_chamados
+SESSION_SECRET=qualquer-texto-aleatorio-com-pelo-menos-32-caracteres
+DATABASE_SSL=false
+```
 
-| Nome             | Para que serve                                                   |
-| ---------------- | ---------------------------------------------------------------- |
-| `DATABASE_URL`   | Endereço do MySQL: `mysql://usuario:senha@host:porta/banco`      |
-| `SESSION_SECRET` | Chave para assinar a sessão (mínimo de 32 caracteres aleatórios) |
-| `DATABASE_SSL`   | `true` para bancos na nuvem que exigem conexão segura            |
-
-## Publicando
-
-A Vercel hospeda o Next.js. O banco precisa ficar num MySQL na nuvem; cadastre as três variáveis acima
-no painel da Vercel e rode `npm run db:seed` uma vez apontando para esse banco.
-O passo a passo completo está na documentação do projeto (arquivo Word).
+O `db:seed` apaga e recria as tabelas com dados de exemplo.
 
 ## Estrutura
 
-```
-app/
-  acoes.ts                 Server Actions (login, abrir, comentar, alterar)
-  login/                   Tela de entrada
-  (painel)/                Área logada: fila, novo chamado e detalhe
-components/selos.tsx       Selos de prioridade/status e barra de SLA
-lib/
-  dados.ts                 Acesso ao banco e regras de permissão
-  regras.ts                Status, prioridades e cálculo de SLA
-  sessao.ts                Sessão em cookie assinado
-db/schema.sql              Tabelas
-scripts/seed.ts            Dados de demonstração
-proxy.ts                   Redireciona quem não está logado
-```
+- `app/` telas e Server Actions
+- `lib/dados.ts` consultas ao banco e controle de permissão
+- `lib/regras.ts` status, prioridades e cálculo do SLA
+- `db/schema.sql` tabelas
+- `scripts/seed.ts` dados de exemplo
