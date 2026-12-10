@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Simbolo } from "@/components/simbolo";
 import { FormularioLogin } from "./formulario-login";
 
 export const metadata: Metadata = { title: "Entrar" };
@@ -33,11 +34,7 @@ export default function PaginaLogin() {
 function Marca({ escura = false }: { escura?: boolean }) {
   return (
     <p className={`flex items-center gap-3 text-lg font-bold ${escura ? "text-tinta" : "text-white"}`}>
-      <span className="grid size-9 place-items-center rounded-md bg-marca text-white" aria-hidden>
-        <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2">
-          <path d="M4 7h16M4 12h10M4 17h6" strokeLinecap="round" />
-        </svg>
-      </span>
+      <Simbolo className="size-9" />
       Central de Chamados
     </p>
   );

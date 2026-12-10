@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { sair } from "@/app/acoes";
 import { usuarioAtual } from "@/lib/dados";
+import { Simbolo } from "@/components/simbolo";
 import { ListaDeLinks, Navegacao } from "./navegacao";
 
 export default function LayoutDoPainel({ children }: { children: React.ReactNode }) {
@@ -9,11 +10,7 @@ export default function LayoutDoPainel({ children }: { children: React.ReactNode
       <aside className="flex flex-col bg-lateral text-white lg:sticky lg:top-0 lg:h-dvh">
         <div className="flex items-center justify-between gap-4 px-5 py-4 lg:block lg:py-6">
           <p className="flex items-center gap-2.5 font-bold">
-            <span className="grid size-8 place-items-center rounded-md bg-marca" aria-hidden>
-              <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.4">
-                <path d="M4 7h16M4 12h10M4 17h6" strokeLinecap="round" />
-              </svg>
-            </span>
+            <Simbolo className="size-8" />
             Central de Chamados
           </p>
           <form action={sair} className="lg:hidden">
